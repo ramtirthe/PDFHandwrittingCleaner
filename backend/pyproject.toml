@@ -1,0 +1,24 @@
+[project]
+name = "pdf-cleaner-backend"
+version = "1.0.0"
+requires-python = ">=3.13"
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+# PyMuPDF ships partial type hints; exempt calls into it from disallow_untyped_calls only.
+untyped_calls_exclude = ["pymupdf"]
+
+[[tool.mypy.overrides]]
+module = ["pymupdf", "pymupdf.*", "celery", "celery.*"]
+ignore_missing_imports = true

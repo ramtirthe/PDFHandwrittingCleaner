@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+Pillow==13.0.0
+fakeredis==2.40.0
+mypy==2.4.1
+black==26.10.1
